@@ -243,6 +243,17 @@
           <textarea id="input-meta-desc" rows="2" class="mt-1.5 w-full rounded-2xl border border-slate-300 bg-slate-50/60 px-4 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition">Get fast DU &amp; SOL (School of Open Learning, University of Delhi) updates on WhatsApp: admissions, exam datesheets, admit cards, results, assignments, PYQs, and study material PDFs.</textarea>
         </div>
 
+        <div>
+          <label for="input-keywords" class="block text-xs font-semibold text-slate-700">Invisible SEO Keywords (comma-separated, Google ke liye)</label>
+          <textarea id="input-keywords" rows="3" placeholder="The Open Campus, DU SOL updates, DU SOL datesheet 2026..." class="mt-1.5 w-full rounded-2xl border border-slate-300 bg-slate-50/60 px-4 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition">The Open Campus, DU SOL updates, DU SOL WhatsApp channel, School of Open Learning Delhi University, DU Regular NCWEB updates, DU SOL datesheet 2026, DU SOL admit card, DU SOL hall ticket, DU SOL result, DU SOL marksheet, DU SOL internal assessment IA, DU SOL LMS portal, DU SOL assignment, Delhi University admission updates, DU SOL study material PDF, DU PYQs, BCom Hons SOL, BA Programme SOL, DU SOL PCP classes, NEP syllabus DU</textarea>
+          <p class="mt-1 text-[11px] text-slate-400">Yeh keywords screen par nahi dikhte—sirf <code>&lt;head&gt;</code> aur JSON-LD Schema mein save hote hain.</p>
+        </div>
+
+        <div>
+          <label for="input-alt-names" class="block text-xs font-semibold text-slate-700">Schema Alternate Names (comma-separated)</label>
+          <input id="input-alt-names" type="text" value="The Open Campus, DU SOL Updates, DU SOL WhatsApp Channel" class="mt-1.5 w-full rounded-2xl border border-slate-300 bg-slate-50/60 px-4 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition" />
+        </div>
+
         <div class="flex flex-wrap gap-2.5 border-t border-slate-100 pt-4">
           <button id="save-local-btn" type="button" class="inline-flex items-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-800 shadow-sm hover:bg-slate-50 transition sm:text-sm">
             <i data-lucide="save" class="h-4 w-4 text-emerald-600"></i> Save Draft
@@ -483,7 +494,9 @@
         waUrl: document.getElementById('input-wa-url').value.trim() || 'https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G',
         domain: document.getElementById('input-domain').value.trim() || 'https://theopencampus.pages.dev/',
         tagline: document.getElementById('input-tagline').value.trim(),
-        metaDesc: document.getElementById('input-meta-desc').value.trim()
+        metaDesc: document.getElementById('input-meta-desc').value.trim(),
+        keywords: document.getElementById('input-keywords').value.trim(),
+        altNames: document.getElementById('input-alt-names').value.trim()
       };
     }
 
@@ -509,6 +522,8 @@
           if (d.general.domain) document.getElementById('input-domain').value = d.general.domain;
           if (d.general.tagline) document.getElementById('input-tagline').value = d.general.tagline;
           if (d.general.metaDesc) document.getElementById('input-meta-desc').value = d.general.metaDesc;
+          if (d.general.keywords) document.getElementById('input-keywords').value = d.general.keywords;
+          if (d.general.altNames) document.getElementById('input-alt-names').value = d.general.altNames;
         }
         if (Array.isArray(d.cards) && d.cards.length) cardsState = d.cards;
         if (Array.isArray(d.faqs) && d.faqs.length) faqsState = d.faqs;
@@ -682,6 +697,7 @@
         if (el) el.setAttribute(attr, val);
       };
       setMeta('meta[name="description"]', 'content', v.metaDesc);
+      if (v.keywords) setMeta('meta[name="keywords"]', 'content', v.keywords);
       setMeta('link[rel="canonical"]', 'href', v.domain);
       setMeta('meta[property="og:url"]', 'content', v.domain);
       setMeta('meta[property="og:title"]', 'content', v.seoTitle);
@@ -710,6 +726,11 @@
             if (schema['@graph'][0]) {
               schema['@graph'][0].name = v.brand;
               schema['@graph'][0].url = v.domain;
+              if (v.keywords) schema['@graph'][0].keywords = v.keywords;
+              if (v.altNames) {
+                schema['@graph'][0].alternateName = v.altNames.split(',').map(x => x.trim()).filter(Boolean);
+              }
+              schema['@graph'][0].sameAs = [v.waUrl];
             }
             const faqNode = schema['@graph'].find(n => n['@type'] === 'FAQPage');
             if (faqNode) {
@@ -755,6 +776,7 @@
       return [
         `<title>${escapeHtml(v.seoTitle)}</title>`,
         `<meta name="description" content="${escapeHtml(v.metaDesc)}" />`,
+        `<meta name="keywords" content="${escapeHtml(v.keywords)}" />`,
         `<link rel="canonical" href="${escapeHtml(v.domain)}" />`,
         `<meta property="og:title" content="${escapeHtml(v.seoTitle)}" />`,
         `<meta property="og:description" content="${escapeHtml(v.metaDesc)}" />`,
@@ -869,6 +891,18 @@
             if (tag) document.getElementById('input-tagline').value = tag.textContent.trim();
             const desc = doc.querySelector('meta[name="description"]');
             if (desc && desc.getAttribute('content')) document.getElementById('input-meta-desc').value = desc.getAttribute('content');
+            const kw = doc.querySelector('meta[name="keywords"]');
+            if (kw && kw.getAttribute('content')) document.getElementById('input-keywords').value = kw.getAttribute('content');
+            const sc = doc.querySelector('#schema-ld');
+            if (sc) {
+              try {
+                const parsedSc = JSON.parse(sc.textContent);
+                const ws = parsedSc['@graph'] && parsedSc['@graph'][0];
+                if (ws && Array.isArray(ws.alternateName)) {
+                  document.getElementById('input-alt-names').value = ws.alternateName.join(', ');
+                }
+              } catch (e) {}
+            }
 
             const parsedCards = extractJsArray(loadedHtml, 'updatesData');
             if (Array.isArray(parsedCards) && parsedCards.length) cardsState = parsedCards;
