@@ -152,16 +152,39 @@
       transition: transform 0.24s ease;
     }
 
-    /* Sleek clean phone frame (zero glow) */
+    /* Realistic ultra-slim iPhone Pro frame with hardware buttons (zero glow) */
+    .phone-shell {
+      position: relative;
+      padding: 0 3px;
+    }
+    .phone-btn-left-1,
+    .phone-btn-left-2,
+    .phone-btn-left-3,
+    .phone-btn-right {
+      position: absolute;
+      width: 3px;
+      border-radius: 2px;
+      background: linear-gradient(180deg, #3A3F4B 0%, #14171F 45%, #2B303B 100%);
+      pointer-events: none;
+    }
+    .phone-btn-left-1 { left: 0; top: 88px; height: 22px; }
+    .phone-btn-left-2 { left: 0; top: 128px; height: 42px; }
+    .phone-btn-left-3 { left: 0; top: 180px; height: 42px; }
+    .phone-btn-right  { right: 0; top: 146px; height: 64px; }
     .phone-frame {
-      background: #14171F;
-      border-radius: 2.75rem;
-      padding: 10px;
-      box-shadow: 0 24px 50px -18px rgba(17, 19, 24, 0.16), 0 4px 12px -2px rgba(17, 19, 24, 0.06);
+      position: relative;
+      background: linear-gradient(145deg, #2B2F3A 0%, #0E1015 18%, #0E1015 82%, #2A2E38 100%);
+      border-radius: 3rem;
+      padding: 6px;
+      border: 1.5px solid #3C414D;
+      box-shadow:
+        0 26px 52px -20px rgba(17, 19, 24, 0.22),
+        0 6px 14px -4px rgba(17, 19, 24, 0.08),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.16);
     }
     .phone-screen {
       background: #F4F6F5;
-      border-radius: 2.15rem;
+      border-radius: 2.55rem;
       overflow: hidden;
     }
     .phone-wallpaper {
@@ -245,8 +268,8 @@
       --glass-shadow: rgba(124, 58, 237, 0.26);
     }
     .crystal-neutral {
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(242, 243, 245, 0.74) 58%, rgba(230, 233, 239, 0.78) 100%);
-      --glass-shadow: rgba(71, 85, 105, 0.24);
+      background: linear-gradient(145deg, rgba(255, 229, 236, 0.88) 0%, rgba(254, 206, 220, 0.78) 55%, rgba(252, 184, 205, 0.82) 100%);
+      --glass-shadow: rgba(225, 29, 72, 0.22);
     }
     .crystal-icon-chip {
       display: inline-flex;
@@ -355,13 +378,22 @@
 
           <!-- Right Column: Crisp Minimalist iPhone Mockup (NO GLOW) -->
           <div class="order-2 min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center">
-            <div class="mx-auto w-full max-w-[330px]">
-              <div class="phone-frame">
+            <div class="mx-auto w-full max-w-[322px]">
+              <div class="phone-shell">
+                <span class="phone-btn-left-1" aria-hidden="true"></span>
+                <span class="phone-btn-left-2" aria-hidden="true"></span>
+                <span class="phone-btn-left-3" aria-hidden="true"></span>
+                <span class="phone-btn-right" aria-hidden="true"></span>
+                <div class="phone-frame">
                 <div class="phone-screen">
-                  <!-- Status Bar + Dynamic Island -->
+                  <!-- Status Bar + Dynamic Island with camera lens -->
                   <div class="flex items-center justify-between bg-white px-5 pt-2.5 pb-1.5 text-[10px] font-bold text-ink">
                     <span>9:41</span>
-                    <div class="h-4 w-20 rounded-full bg-[#14171F]"></div>
+                    <div class="relative flex h-[22px] w-[86px] items-center justify-end rounded-full bg-[#0A0C10] px-2 shadow-inner">
+                      <span class="h-2.5 w-2.5 rounded-full bg-[#182033] ring-1 ring-white/10 flex items-center justify-center">
+                        <span class="h-1 w-1 rounded-full bg-[#2E4F8C]/80"></span>
+                      </span>
+                    </div>
                     <div class="flex items-center gap-1">
                       <i data-lucide="wifi" class="h-3 w-3"></i>
                       <i data-lucide="battery-full" class="h-3.5 w-3.5"></i>
@@ -447,6 +479,7 @@
                     <i data-lucide="lock" class="h-3 w-3 text-wa-600"></i>
                     Your phone number stays 100% hidden
                   </div>
+                </div>
                 </div>
               </div>
             </div>
@@ -598,16 +631,16 @@
             <p class="mt-2 text-sm text-ink/80 leading-relaxed">LMS portal login alerts, assignment deadlines aur MCQ/viva schedules.</p>
           </div>
 
-          <!-- Soft Neutral Crystal Glass Card -->
+          <!-- Soft Rose Crystal Glass Card -->
           <div class="md:col-span-4 crystal-card crystal-neutral p-7 text-ink">
             <div class="flex items-center justify-between gap-3">
-              <span class="rounded-full bg-white/70 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-600 border border-white/95">05 &rarr; Resources</span>
+              <span class="rounded-full bg-white/60 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink/80 border border-white/80">05 &rarr; Resources</span>
               <span class="crystal-icon-chip">
                 <i data-lucide="book-marked" class="h-4 w-4"></i>
               </span>
             </div>
             <h3 class="mt-6 font-display text-xl font-extrabold tracking-tight">PYQs, Notes &amp; PCP</h3>
-            <p class="mt-2 text-sm text-slate-600 leading-relaxed">NEP syllabus PDFs, previous year question papers, PCP schedules aur book updates.</p>
+            <p class="mt-2 text-sm text-ink/80 leading-relaxed">NEP syllabus PDFs, previous year question papers, PCP schedules aur book updates.</p>
           </div>
         </div>
       </div>
@@ -843,13 +876,13 @@
     function renderFaqs() {
       const list = document.getElementById('faq-list');
       list.innerHTML = faqs.map((item, idx) => `
-        <div class="faq-item ${idx === 0 ? 'open' : ''} rounded-2xl border border-white/10 bg-ink transition hover:border-white/25">
+        <div class="faq-item ${idx === 0 ? 'open' : ''} rounded-2xl border border-slate-200/90 bg-white shadow-sm transition hover:border-slate-300">
           <button type="button" class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left" data-faq-idx="${idx}">
-            <span class="font-display text-sm font-bold text-white sm:text-[15px]">${item.q}</span>
+            <span class="font-display text-sm font-bold text-ink sm:text-[15px]">${item.q}</span>
             <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-slate-400"></i>
           </button>
           <div class="faq-content px-5">
-            <p class="pb-4 text-sm text-slate-300 leading-relaxed">${item.a}</p>
+            <p class="pb-4 text-sm text-slate-600 leading-relaxed">${item.a}</p>
           </div>
         </div>
       `).join('');
