@@ -34,7 +34,10 @@
         "url": "https://theopencampus.pages.dev/",
         "inLanguage": ["en-IN", "hi-IN"],
         "keywords": "DU SOL updates, DU SOL WhatsApp channel, Delhi University admission, datesheet, admit card, result, internal assessment, PYQs, study material PDF",
-        "sameAs": ["https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G"],
+        "sameAs": [
+          "https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G",
+          "https://instagram.com/theopencampus.in"
+        ],
         "description": "Latest DU & SOL updates including admissions, datesheets, admit cards, results, internal assessment, PYQs, and study material alerts on WhatsApp."
       },
       {
@@ -85,7 +88,6 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>
     tailwind.config = {
-      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -93,16 +95,13 @@
             display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
           },
           colors: {
+            ink: '#111318',
+            paper: '#F7F8FA',
             wa: {
-              400: '#4ade80',
               500: '#25D366',
               600: '#16a34a',
               700: '#15803d'
             }
-          },
-          boxShadow: {
-            glow: '0 0 42px -6px rgba(37, 211, 102, 0.5)',
-            'glow-soft': '0 0 60px -15px rgba(56, 189, 248, 0.25)'
           }
         }
       }
@@ -117,6 +116,8 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
+      background-color: #FFFFFF;
+      color: #111318;
       position: relative;
       width: 100%;
     }
@@ -124,93 +125,52 @@
       max-width: 100%;
       overflow-x: clip;
     }
-    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
-
-    .bg-grid-dark {
-      background-image:
-        linear-gradient(to right, rgba(148, 163, 184, 0.055) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.055) 1px, transparent 1px);
-      background-size: 48px 48px;
-    }
-    .bg-grid-light {
-      background-image:
-        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
-      background-size: 48px 48px;
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
     }
 
-    .wa-wallpaper-dark {
-      background-color: #090F1D;
-      background-image: radial-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px);
-      background-size: 18px 18px;
-    }
-    .wa-wallpaper-light {
-      background-color: #eef3f0;
-      background-image: radial-gradient(rgba(15, 23, 42, 0.06) 1px, transparent 1px);
-      background-size: 18px 18px;
-    }
-
-    .text-gradient {
-      background: linear-gradient(115deg, #16a34a 0%, #059669 45%, #0284c7 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .bento-card {
-      position: relative;
-      overflow: hidden;
-    }
-    .bento-card::before {
-      content: '';
-      position: absolute;
-      inset: 0 0 auto 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.45), rgba(56, 189, 248, 0.45), transparent);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-    .bento-card:hover::before {
-      opacity: 1;
+    /* Soft editorial pastel top wash inspired by clean modern product sites */
+    .hero-wash {
+      background:
+        radial-gradient(60% 70% at 8% 12%, rgba(254, 215, 170, 0.42), transparent 65%),
+        radial-gradient(55% 65% at 90% 8%, rgba(186, 230, 253, 0.48), transparent 65%),
+        linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
     }
 
     .faq-content {
       max-height: 0;
       overflow: hidden;
-      transition: max-height 0.3s ease;
+      transition: max-height 0.28s ease;
     }
     .faq-item.open .faq-content {
-      max-height: 260px;
+      max-height: 280px;
     }
     .faq-item.open .faq-chevron {
       transform: rotate(180deg);
     }
     .faq-chevron {
-      transition: transform 0.25s ease;
+      transition: transform 0.24s ease;
     }
 
-    @keyframes pulseRing {
-      0% { transform: scale(0.95); opacity: 0.9; }
-      70% { transform: scale(1.75); opacity: 0; }
-      100% { transform: scale(1.75); opacity: 0; }
+    /* Sleek clean phone frame (zero glow) */
+    .phone-frame {
+      background: #14171F;
+      border-radius: 2.75rem;
+      padding: 10px;
+      box-shadow: 0 24px 50px -18px rgba(17, 19, 24, 0.16), 0 4px 12px -2px rgba(17, 19, 24, 0.06);
     }
-    .pulse-dot::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 9999px;
-      background: #25D366;
-      animation: pulseRing 2.1s ease-out infinite;
+    .phone-screen {
+      background: #F4F6F5;
+      border-radius: 2.15rem;
+      overflow: hidden;
     }
-
-    @keyframes floatCard {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-7px); }
-    }
-    .float-slow {
-      animation: floatCard 6.5s ease-in-out infinite;
+    .phone-wallpaper {
+      background-color: #EFECE6;
+      background-image: radial-gradient(rgba(17, 19, 24, 0.055) 1px, transparent 1px);
+      background-size: 16px 16px;
     }
 
+    /* Smooth ticker */
     @keyframes marquee {
       0% { transform: translateX(0); }
       100% { transform: translateX(-50%); }
@@ -218,331 +178,380 @@
     .marquee-track {
       display: flex;
       width: max-content;
-      animation: marquee 28s linear infinite;
+      animation: marquee 30s linear infinite;
     }
     .marquee-wrap:hover .marquee-track {
       animation-play-state: paused;
     }
-
     @media (prefers-reduced-motion: reduce) {
-      .float-slow, .pulse-dot::after, .marquee-track { animation: none; }
+      .marquee-track { animation: none; }
     }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-[#050811] dark:text-slate-100 antialiased overflow-x-hidden transition-colors duration-300 selection:bg-emerald-500/30 selection:text-emerald-200 pb-20 sm:pb-0">
+<body class="antialiased pb-20 sm:pb-0 selection:bg-emerald-100 selection:text-emerald-950">
 
-  <!-- Ambient Background Layers -->
-  <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-    <div class="absolute -top-40 left-1/2 -translate-x-1/2 h-[24rem] w-full max-w-[62rem] rounded-full bg-gradient-to-r from-emerald-500/18 via-sky-500/14 to-indigo-500/18 blur-[120px] dark:from-emerald-500/20 dark:via-sky-500/14 dark:to-indigo-600/20"></div>
-    <div class="absolute bottom-10 -left-24 h-80 w-80 rounded-full bg-emerald-500/10 blur-[120px]"></div>
-    <div class="absolute bottom-0 -right-24 h-96 w-96 rounded-full bg-sky-500/10 blur-[120px]"></div>
-    <div id="grid-layer" class="absolute inset-0 bg-grid-light dark:bg-grid-dark [mask-image:radial-gradient(ellipse_at_top,black_40%,transparent_86%)]"></div>
-  </div>
-
-  <!-- Minimal Floating Glass Header (No extra nav links) -->
-  <header class="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 will-change-transform">
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/80 px-3.5 py-2.5 shadow-lg shadow-slate-900/5 backdrop-blur-xl dark:border-white/10 dark:bg-[#0B1120]/75 dark:shadow-black/40 sm:px-5">
+  <!-- Clean Fixed Floating Header (No logo, no subtitle, no dark mode) -->
+  <header class="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6">
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border border-slate-200/85 bg-white/90 px-5 py-2.5 shadow-[0_8px_24px_-12px_rgba(17,19,24,0.10)] backdrop-blur-xl">
       <a href="#top" class="flex items-center min-w-0">
-        <div id="nav-brand-name" class="truncate font-display text-base font-extrabold tracking-tight text-slate-900 sm:text-lg">The Open Campus</div>
+        <div id="nav-brand-name" class="truncate font-display text-base font-extrabold tracking-tight text-ink sm:text-[17px]">The Open Campus</div>
       </a>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <a id="nav-wa-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-xl bg-wa-500 px-3.5 py-2 text-xs font-extrabold text-slate-950 shadow-md shadow-emerald-500/25 hover:bg-wa-400 transition sm:px-4">
-          <i data-lucide="message-circle" class="h-4 w-4"></i>
-          <span>Follow</span>
-        </a>
-      </div>
+      <a id="nav-wa-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 transition sm:px-5 sm:text-[13px]">
+        <i data-lucide="message-circle" class="h-3.5 w-3.5 text-wa-500"></i>
+        <span>Follow</span>
+      </a>
     </div>
   </header>
 
   <main id="top" class="pt-16 sm:pt-20">
     <!-- Hero Section -->
-    <section class="relative px-4 pt-10 pb-12 sm:px-6 sm:pt-12 sm:pb-16 lg:pt-14">
+    <section class="hero-wash border-b border-slate-200/70 px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20">
       <div class="mx-auto max-w-6xl">
-        <div class="grid items-center gap-12 lg:grid-cols-12">
-          <!-- Left Copy -->
+        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+
+          <!-- Left Editorial Column -->
           <div class="min-w-0 lg:col-span-7">
-            <div class="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 backdrop-blur-md">
-              <span class="relative flex h-2 w-2 rounded-full bg-wa-500 pulse-dot"></span>
-              Free WhatsApp Channel &bull; 100% Privacy Protected
+            <!-- Community Badge -->
+            <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
+              <span class="h-2 w-2 rounded-full bg-wa-500"></span>
+              5k+ Members Community &bull; Free WhatsApp Channel
             </div>
 
-            <h1 class="mt-6 font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-[3.3rem] lg:leading-[1.1]">
-              <span id="hero-brand-name" class="text-gradient">The Open Campus</span>
+            <!-- Big Hero Heading -->
+            <h1 class="mt-5 font-display text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
+              <span id="hero-brand-name">The Open Campus - DU SOL &amp; Delhi University</span>
             </h1>
 
-            <p class="mt-3 font-display text-lg font-bold text-slate-800 dark:text-slate-200 sm:text-xl">
-              Admission se Result tak — sabhi latest updates seedhe WhatsApp par.
+            <p class="mt-3.5 font-display text-lg font-bold text-slate-800 sm:text-xl">
+              Admission se Result tak — har update seedhe WhatsApp par.
             </p>
 
-            <p id="hero-tagline" class="mt-3.5 max-w-xl text-sm text-slate-600 dark:text-slate-400 sm:text-base leading-relaxed">
-              Admission forms, Exam Datesheet, Admit Card, Results, Internal Assessment, PYQs aur Study Material PDFs — sab ek hi jagah, bina phone number share kiye.
+            <p id="hero-tagline" class="mt-3 max-w-xl text-sm text-slate-600 sm:text-[15px] leading-relaxed">
+              DU Regular - SOL (CDOE) - NCWEB: Admission forms, Exam Datesheet, Admit Card, Results, Internal Assessment, PYQs aur Study Material PDFs — sab ek hi jagah, bina phone number share kiye.
             </p>
 
-            <!-- CTA Stack -->
-            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-              <a id="hero-wa-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-2.5 rounded-2xl bg-wa-500 px-7 py-4 text-sm font-extrabold text-slate-950 shadow-glow hover:bg-wa-400 active:scale-[0.98] transition sm:text-base">
-                <i data-lucide="bell-ring" class="h-5 w-5 transition-transform group-hover:rotate-12"></i>
+            <!-- Primary CTA Pills -->
+            <div class="mt-7 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
+              <a id="hero-wa-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-slate-800 active:scale-[0.99] transition sm:text-[15px]">
+                <i data-lucide="bell-ring" class="h-4 w-4 text-wa-500 transition-transform group-hover:rotate-12"></i>
                 Follow on WhatsApp
-                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                <i data-lucide="arrow-up-right" class="h-4 w-4 text-slate-300"></i>
               </a>
-              <button id="copy-link-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white/90 px-5 py-4 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 transition sm:text-base">
-                <i data-lucide="copy" class="h-4 w-4 text-emerald-600 dark:text-emerald-400"></i>
+              <button id="copy-link-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-ink hover:bg-slate-50 transition sm:text-[15px]">
+                <i data-lucide="copy" class="h-4 w-4 text-slate-500"></i>
                 Copy Channel Link
               </button>
-              <button id="share-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white/90 px-5 py-4 text-sm font-semibold text-slate-800 shadow-sm hover:bg-slate-100 dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 transition sm:text-base">
-                <i data-lucide="share-2" class="h-4 w-4 text-sky-600 dark:text-sky-400"></i>
+              <button id="share-btn" type="button" class="inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-3.5 text-sm font-semibold text-ink hover:bg-slate-50 transition sm:text-[15px]">
+                <i data-lucide="share-2" class="h-4 w-4 text-slate-500"></i>
                 Share
               </button>
             </div>
 
-            <!-- Trust Chips -->
-            <div class="mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
-              <span class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white/75 px-3 py-2 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
-                <i data-lucide="shield-check" class="h-3.5 w-3.5 shrink-0 text-emerald-500"></i> Number Hidden
-              </span>
-              <span class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white/75 px-3 py-2 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
-                <i data-lucide="zap" class="h-3.5 w-3.5 shrink-0 text-amber-400"></i> Instant Alerts
-              </span>
-              <span class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white/75 px-3 py-2 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
-                <i data-lucide="file-text" class="h-3.5 w-3.5 shrink-0 text-sky-400"></i> Notes &amp; PYQs
-              </span>
-              <span class="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white/75 px-3 py-2 text-xs font-medium text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300">
-                <i data-lucide="layers" class="h-3.5 w-3.5 shrink-0 text-indigo-400"></i> Regular &bull; SOL &bull; NCWEB
-              </span>
+            <!-- Official Social Handles (Top Hero Row) -->
+            <div id="socials" class="mt-7 flex flex-wrap items-center gap-2">
+              <span class="mr-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Also on</span>
+
+              <a id="social-instagram" href="https://instagram.com/theopencampus.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 hover:border-pink-300 hover:bg-pink-50/70 transition">
+                <svg class="h-3.5 w-3.5 shrink-0 text-pink-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span id="social-instagram-handle">@theopencampus.in</span>
+              </a>
+
+              <a id="social-youtube" href="https://youtube.com/@theopencampus" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 hover:border-red-300 hover:bg-red-50/70 transition">
+                <svg class="h-3.5 w-3.5 shrink-0 text-red-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span id="social-youtube-handle">YouTube</span>
+              </a>
+
+              <a id="social-telegram" href="https://t.me/theopencampus" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 hover:border-sky-300 hover:bg-sky-50/70 transition">
+                <svg class="h-3.5 w-3.5 shrink-0 text-sky-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                <span id="social-telegram-handle">Telegram</span>
+              </a>
+
+              <a id="social-linkedin" href="https://linkedin.com/company/theopencampus" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-800 hover:border-blue-300 hover:bg-blue-50/70 transition">
+                <svg class="h-3.5 w-3.5 shrink-0 text-blue-700" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+                <span id="social-linkedin-handle">LinkedIn</span>
+              </a>
             </div>
           </div>
 
-          <!-- Right: Sleek WhatsApp Channel Phone Mockup -->
+          <!-- Right Column: Crisp Minimalist iPhone Mockup (NO GLOW) -->
           <div class="min-w-0 lg:col-span-5">
-            <div class="relative mx-auto w-full max-w-[360px] min-w-0 float-slow overflow-x-clip px-1">
-              <!-- Outer Neon Glow -->
-              <div class="absolute -inset-1.5 rounded-[2.8rem] bg-gradient-to-br from-emerald-500/45 via-sky-500/30 to-indigo-500/40 blur-2xl opacity-75"></div>
-
-              <!-- Phone Shell -->
-              <div class="relative overflow-hidden rounded-[2.3rem] border border-slate-300/80 bg-white shadow-2xl dark:border-white/15 dark:bg-[#0B1120]">
-                <!-- Notch Bar -->
-                <div class="flex items-center justify-center bg-slate-100 pt-2.5 pb-1 dark:bg-[#101829]">
-                  <div class="h-1.5 w-16 rounded-full bg-slate-300 dark:bg-white/15"></div>
-                </div>
-
-                <!-- Channel Header -->
-                <div class="flex items-center justify-between gap-2 border-b border-slate-200 bg-slate-100 px-4 py-3 dark:border-white/10 dark:bg-[#101829]">
-                  <div class="min-w-0">
+            <div class="mx-auto w-full max-w-[330px]">
+              <div class="phone-frame">
+                <div class="phone-screen">
+                  <!-- Status Bar + Dynamic Island -->
+                  <div class="flex items-center justify-between bg-white px-5 pt-2.5 pb-1.5 text-[10px] font-bold text-ink">
+                    <span>9:41</span>
+                    <div class="h-4 w-20 rounded-full bg-[#14171F]"></div>
                     <div class="flex items-center gap-1">
-                      <span id="card-brand-name" class="truncate font-display text-sm font-extrabold text-slate-900">The Open Campus</span>
-                      <i data-lucide="badge-check" class="h-3.5 w-3.5 shrink-0 text-wa-500"></i>
+                      <i data-lucide="wifi" class="h-3 w-3"></i>
+                      <i data-lucide="battery-full" class="h-3.5 w-3.5"></i>
                     </div>
                   </div>
-                  <a id="mockup-follow-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-full bg-wa-500 px-3 py-1 text-[11px] font-extrabold text-slate-950 hover:bg-wa-400 transition">
-                    Follow
-                  </a>
-                </div>
 
-                <!-- Wallpaper Feed -->
-                <div class="wa-wallpaper-light dark:wa-wallpaper-dark space-y-3 p-4">
-                  <div class="mx-auto w-fit rounded-full border border-slate-200/80 bg-white/90 px-3 py-0.5 text-[10px] font-semibold tracking-wide text-slate-500 uppercase dark:border-white/10 dark:bg-slate-800/90 dark:text-slate-300">
-                    Channel Highlights
-                  </div>
-
-                  <!-- Message 1 -->
-                  <div class="rounded-2xl rounded-tl-sm border border-slate-200/80 bg-white p-3.5 shadow-sm dark:border-white/10 dark:bg-[#141F35]">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="inline-flex items-center gap-1 text-[11px] font-bold text-sky-600 dark:text-sky-400">
-                        <i data-lucide="calendar-clock" class="h-3.5 w-3.5"></i> DATESHEET &amp; EXAMS
-                      </span>
-                      <i data-lucide="check-check" class="h-3.5 w-3.5 text-sky-500"></i>
+                  <!-- Clean Channel Header (no logo, no subtitle) -->
+                  <div class="flex items-center justify-between gap-2 border-b border-slate-200/80 bg-white px-4 py-3">
+                    <div class="flex items-center gap-1 min-w-0">
+                      <span id="card-brand-name" class="truncate font-display text-[13px] font-extrabold text-ink">The Open Campus</span>
+                      <i data-lucide="badge-check" class="h-3.5 w-3.5 shrink-0 text-wa-600"></i>
                     </div>
-                    <p class="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
-                      Tentative &amp; final semester datesheets, exam form dates aur revised schedule alerts.
-                    </p>
+                    <a id="mockup-follow-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-full bg-wa-600 px-3 py-1 text-[10px] font-bold text-white hover:bg-wa-700 transition">
+                      Follow
+                    </a>
                   </div>
 
-                  <!-- Message 2 -->
-                  <div class="rounded-2xl rounded-tl-sm border border-slate-200/80 bg-white p-3.5 shadow-sm dark:border-white/10 dark:bg-[#141F35]">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-                        <i data-lucide="file-check-2" class="h-3.5 w-3.5"></i> ADMIT CARD &amp; RESULTS
-                      </span>
-                      <i data-lucide="check-check" class="h-3.5 w-3.5 text-sky-500"></i>
+                  <!-- WhatsApp Style Feed -->
+                  <div class="phone-wallpaper space-y-2.5 p-3.5">
+                    <div class="mx-auto w-fit rounded-full bg-white/95 px-2.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-slate-500 shadow-sm">
+                      5k+ Followers &bull; Daily Alerts
                     </div>
-                    <p class="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
-                      Hall ticket release alerts, result declaration notices aur marksheet download guide.
-                    </p>
-                  </div>
 
-                  <!-- Message 3 -->
-                  <div class="rounded-2xl rounded-tl-sm border border-slate-200/80 bg-white p-3.5 shadow-sm dark:border-white/10 dark:bg-[#141F35]">
-                    <div class="flex items-center justify-between gap-2">
-                      <span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400">
-                        <i data-lucide="book-open" class="h-3.5 w-3.5"></i> NOTES, PYQs &amp; IA
-                      </span>
-                      <i data-lucide="check-check" class="h-3.5 w-3.5 text-sky-500"></i>
+                    <!-- Msg 1 -->
+                    <div class="rounded-2xl rounded-tl-sm bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-amber-800">Datesheet</span>
+                        <span class="text-[9px] text-slate-400">Latest</span>
+                      </div>
+                      <p class="mt-1.5 text-[11.5px] font-semibold leading-snug text-ink">
+                        Semester Exam Tentative &amp; Final Datesheets
+                      </p>
+                      <p class="mt-0.5 text-[10.5px] leading-relaxed text-slate-500">
+                        DU Regular, SOL (CDOE) aur NCWEB revised schedule alerts.
+                      </p>
+                      <div class="mt-1.5 flex items-center justify-between text-[9.5px] text-slate-400">
+                        <span class="inline-flex items-center gap-1 rounded-full bg-slate-100 px-2 py-0.5 font-medium text-slate-600">&#128293; Priority</span>
+                        <i data-lucide="check-check" class="h-3 w-3 text-sky-500"></i>
+                      </div>
                     </div>
-                    <p class="mt-1.5 text-xs leading-relaxed text-slate-700 dark:text-slate-200">
-                      Internal Assessment (LMS), syllabus updates, PCP classes aur exam notes PDFs.
-                    </p>
-                  </div>
-                </div>
 
-                <!-- Bottom Bar -->
-                <div class="flex items-center justify-center gap-1.5 border-t border-slate-200 bg-slate-100 px-4 py-3 text-[11px] font-medium text-slate-500 dark:border-white/10 dark:bg-[#101829] dark:text-slate-400">
-                  <i data-lucide="lock" class="h-3 w-3 text-emerald-500"></i>
-                  Followers' phone numbers stay completely private
+                    <!-- Msg 2 -->
+                    <div class="rounded-2xl rounded-tl-sm bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-emerald-800">Results &amp; Admit Card</span>
+                        <span class="text-[9px] text-slate-400">Verified</span>
+                      </div>
+                      <p class="mt-1.5 text-[11.5px] font-semibold leading-snug text-ink">
+                        Hall Ticket Release &amp; Marksheet Updates
+                      </p>
+                      <p class="mt-0.5 text-[10.5px] leading-relaxed text-slate-500">
+                        Direct official notice summary aur login troubleshooting steps.
+                      </p>
+                      <div class="mt-1.5 flex items-center justify-end">
+                        <i data-lucide="check-check" class="h-3 w-3 text-sky-500"></i>
+                      </div>
+                    </div>
+
+                    <!-- Msg 3 -->
+                    <div class="rounded-2xl rounded-tl-sm bg-white p-3 shadow-[0_1px_2px_rgba(0,0,0,0.06)]">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="rounded bg-sky-100 px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-sky-800">Notes &amp; PYQs</span>
+                        <span class="text-[9px] text-slate-400">Free PDF</span>
+                      </div>
+                      <p class="mt-1.5 text-[11.5px] font-semibold leading-snug text-ink">
+                        Internal Assessment (LMS), Syllabus &amp; PCP
+                      </p>
+                      <div class="mt-1.5 flex items-center justify-end">
+                        <i data-lucide="check-check" class="h-3 w-3 text-sky-500"></i>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Clean Bottom Bar -->
+                  <div class="flex items-center justify-center gap-1.5 border-t border-slate-200/80 bg-white px-3 py-2.5 text-[10px] font-medium text-slate-500">
+                    <i data-lucide="lock" class="h-3 w-3 text-wa-600"></i>
+                    Your phone number stays 100% hidden
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+
         </div>
       </div>
     </section>
 
-    <!-- Infinite Topics Marquee -->
-    <div class="marquee-wrap relative w-full max-w-full overflow-x-clip border-y border-slate-200/80 bg-white/70 py-3.5 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.02]">
-      <div class="marquee-track items-center gap-8 text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-wa-500"></span> DU &amp; SOL Admissions</span>
-        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span> Exam Datesheets</span>
-        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span> Admit Cards</span>
-        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span> Semester Results</span>
+    <!-- Editorial Stats Strip (5k+ Members Highlight) -->
+    <section class="border-b border-slate-200/70 bg-white px-4 py-10 sm:px-6 sm:py-12">
+      <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 sm:grid-cols-4">
+        <div>
+          <div class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">5k<span class="text-wa-600">+</span></div>
+          <div class="mt-1 text-xs font-medium text-slate-500 sm:text-sm">Active student members</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">3<span class="text-amber-500">.</span></div>
+          <div class="mt-1 text-xs font-medium text-slate-500 sm:text-sm">DU Regular, SOL &amp; NCWEB</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">100<span class="text-sky-600">%</span></div>
+          <div class="mt-1 text-xs font-medium text-slate-500 sm:text-sm">Free &amp; number-private</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Daily</div>
+          <div class="mt-1 text-xs font-medium text-slate-500 sm:text-sm">Exam, notice &amp; PDF alerts</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clean Topics Marquee -->
+    <div class="marquee-wrap relative w-full max-w-full overflow-x-clip border-b border-slate-200/70 bg-paper py-3.5">
+      <div class="marquee-track items-center gap-8 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-wa-600"></span> DU &amp; SOL Admissions</span>
+        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span> Exam Datesheets</span>
+        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span> Admit Cards</span>
+        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-violet-500"></span> Semester Results</span>
         <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span> Internal Assessment (IA)</span>
-        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Study Material PDFs</span>
-        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-violet-500"></span> PYQs &amp; Notes</span>
-        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-teal-500"></span> PCP Classes</span>
-        <!-- Duplicate for seamless loop -->
-        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-wa-500"></span> DU &amp; SOL Admissions</span>
-        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span> Exam Datesheets</span>
-        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span> Admit Cards</span>
-        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span> Semester Results</span>
+        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span> Study Material PDFs</span>
+        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span> PYQs &amp; Notes</span>
+        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-slate-700"></span> PCP Classes</span>
+        <!-- seamless loop -->
+        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-wa-600"></span> DU &amp; SOL Admissions</span>
+        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span> Exam Datesheets</span>
+        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span> Admit Cards</span>
+        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-violet-500"></span> Semester Results</span>
         <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-rose-500"></span> Internal Assessment (IA)</span>
-        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> Study Material PDFs</span>
-        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-violet-500"></span> PYQs &amp; Notes</span>
-        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-teal-500"></span> PCP Classes</span>
+        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-emerald-600"></span> Study Material PDFs</span>
+        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-indigo-500"></span> PYQs &amp; Notes</span>
+        <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-slate-700"></span> PCP Classes</span>
       </div>
     </div>
 
-    <!-- Bento Grid Categories -->
-    <section id="categories" class="px-4 py-14 sm:px-6 sm:py-20">
+    <!-- Pastel Editorial Outcome Bands (Inspired by your reference screenshots) -->
+    <section id="categories" class="bg-white px-4 py-16 sm:px-6 sm:py-22">
       <div class="mx-auto max-w-6xl">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Everything Covered</span>
-            <h2 class="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">Kya-Kya Milega Is Channel Par?</h2>
+            <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Everything Covered</span>
+            <h2 class="mt-1.5 font-display text-3xl font-extrabold tracking-[-0.025em] text-ink sm:text-4xl">Kya-kya milega<br class="hidden sm:block" /> is channel par?</h2>
           </div>
-          <p class="max-w-md text-sm text-slate-600 dark:text-slate-400">DU (Regular, NCWEB) aur SOL students ke liye exam aur academic life ka har zaroori update ek jagah.</p>
+          <p class="max-w-sm text-sm text-slate-600 leading-relaxed">DU Regular, SOL (CDOE) aur NCWEB students ke liye exam aur college updates bina spam ke.</p>
         </div>
 
-        <div class="mt-8 grid gap-4 md:grid-cols-6">
-          <!-- Wide Featured Card -->
-          <div class="bento-card md:col-span-4 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-0.5 hover:border-emerald-500/40 dark:border-white/10 dark:bg-[#0B1120]/80 dark:backdrop-blur-md transition-all">
-            <div class="flex items-start justify-between gap-4">
-              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/10 text-emerald-600 dark:text-emerald-400">
-                <i data-lucide="calendar-days" class="h-6 w-6"></i>
-              </div>
-              <span class="rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">Priority Alerts</span>
+        <div class="mt-9 grid gap-3.5 md:grid-cols-12">
+          <!-- Warm Amber Featured Card -->
+          <div class="md:col-span-7 rounded-3xl bg-[#FFD07A] p-7 text-ink transition hover:-translate-y-0.5">
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/70">
+              <span>01 &rarr; Priority Alerts</span>
+              <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
             </div>
-            <h3 class="mt-5 font-display text-xl font-bold text-slate-900 dark:text-white">Datesheets, Admit Cards &amp; Exam Forms</h3>
-            <p class="mt-2 max-w-xl text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-              Semester exam registration dates, tentative &amp; final datesheets, hall ticket release notifications aur center changes—sabse pehle WhatsApp par.
-            </p>
+            <h3 class="mt-8 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Datesheets, Admit Cards &amp; Exam Forms</h3>
+            <p class="mt-2.5 max-w-lg text-sm text-ink/80 leading-relaxed">Semester exam registration dates, tentative &amp; final datesheets, hall ticket release notifications aur center updates — sabse pehle WhatsApp par.</p>
           </div>
 
-          <div class="bento-card md:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-0.5 hover:border-sky-500/40 dark:border-white/10 dark:bg-[#0B1120]/80 dark:backdrop-blur-md transition-all">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-500/10 text-sky-600 dark:text-sky-400">
-              <i data-lucide="user-plus" class="h-6 w-6"></i>
+          <!-- Soft Sky Card -->
+          <div class="md:col-span-5 rounded-3xl bg-[#B8E3FF] p-7 text-ink transition hover:-translate-y-0.5">
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/70">
+              <span>02 &rarr; Admissions</span>
+              <i data-lucide="user-plus" class="h-4 w-4"></i>
             </div>
-            <h3 class="mt-5 font-display text-lg font-bold text-slate-900 dark:text-white">Admissions &amp; Fees</h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">UG/PG registration windows, eligibility rules aur last-date reminders.</p>
+            <h3 class="mt-8 font-display text-2xl font-extrabold tracking-tight">Admissions &amp; Fees</h3>
+            <p class="mt-2.5 text-sm text-ink/80 leading-relaxed">UG/PG registration windows, eligibility rules, fee payment deadlines aur subject selection guide.</p>
           </div>
 
-          <div class="bento-card md:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-0.5 hover:border-amber-500/40 dark:border-white/10 dark:bg-[#0B1120]/80 dark:backdrop-blur-md transition-all">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
-              <i data-lucide="award" class="h-6 w-6"></i>
+          <!-- Soft Mint Card -->
+          <div class="md:col-span-4 rounded-3xl bg-[#C8F2D6] p-7 text-ink transition hover:-translate-y-0.5">
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/70">
+              <span>03 &rarr; Results</span>
+              <i data-lucide="award" class="h-4 w-4"></i>
             </div>
-            <h3 class="mt-5 font-display text-lg font-bold text-slate-900 dark:text-white">Results &amp; ER Notice</h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">BA, BCom, BSc, MA, MCom results, marksheets aur revaluation updates.</p>
+            <h3 class="mt-7 font-display text-xl font-extrabold tracking-tight">Results &amp; ER Notice</h3>
+            <p class="mt-2 text-sm text-ink/80 leading-relaxed">BA, BCom, BSc, MA, MCom results, marksheet download aur revaluation updates.</p>
           </div>
 
-          <div class="bento-card md:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-0.5 hover:border-rose-500/40 dark:border-white/10 dark:bg-[#0B1120]/80 dark:backdrop-blur-md transition-all">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400">
-              <i data-lucide="clipboard-check" class="h-6 w-6"></i>
+          <!-- Soft Lavender Card -->
+          <div class="md:col-span-4 rounded-3xl bg-[#E2D4FF] p-7 text-ink transition hover:-translate-y-0.5">
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/70">
+              <span>04 &rarr; Assessments</span>
+              <i data-lucide="clipboard-check" class="h-4 w-4"></i>
             </div>
-            <h3 class="mt-5 font-display text-lg font-bold text-slate-900 dark:text-white">Internal Assessment (IA)</h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">LMS portal login alerts, assignment deadlines aur MCQ/viva schedules.</p>
+            <h3 class="mt-7 font-display text-xl font-extrabold tracking-tight">Internal Assessment (IA)</h3>
+            <p class="mt-2 text-sm text-ink/80 leading-relaxed">LMS portal login alerts, assignment deadlines aur MCQ/viva schedules.</p>
           </div>
 
-          <div class="bento-card md:col-span-2 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm hover:-translate-y-0.5 hover:border-indigo-500/40 dark:border-white/10 dark:bg-[#0B1120]/80 dark:backdrop-blur-md transition-all">
-            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
-              <i data-lucide="book-marked" class="h-6 w-6"></i>
+          <!-- Soft Neutral Card -->
+          <div class="md:col-span-4 rounded-3xl bg-[#F2F3F5] p-7 text-ink transition hover:-translate-y-0.5">
+            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500">
+              <span>05 &rarr; Resources</span>
+              <i data-lucide="book-marked" class="h-4 w-4"></i>
             </div>
-            <h3 class="mt-5 font-display text-lg font-bold text-slate-900 dark:text-white">PYQs, Notes &amp; PCP</h3>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">NEP syllabus PDFs, previous year papers, PCP schedules aur book updates.</p>
+            <h3 class="mt-7 font-display text-xl font-extrabold tracking-tight">PYQs, Notes &amp; PCP</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">NEP syllabus PDFs, previous year question papers, PCP schedules aur book updates.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Searchable Updates Directory -->
-    <section id="updates" class="border-y border-slate-200/80 bg-white/70 px-4 py-14 dark:border-white/10 dark:bg-[#090E1A]/80 sm:px-6 sm:py-20">
+    <section id="updates" class="border-y border-slate-200/80 bg-paper px-4 py-16 sm:px-6 sm:py-20">
       <div class="mx-auto max-w-6xl">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <span class="text-xs font-bold uppercase tracking-widest text-sky-600 dark:text-sky-400">Quick Directory</span>
-            <h2 class="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">DU &amp; SOL Updates Explorer</h2>
-            <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Apni zaroorat ka topic filter karein ya search karein.</p>
+            <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Quick Directory</span>
+            <h2 class="mt-1.5 font-display text-3xl font-extrabold tracking-[-0.025em] text-ink">DU &amp; SOL Updates Explorer</h2>
+            <p class="mt-1 text-sm text-slate-600">Apni zaroorat ka topic filter karein ya seedhe search karein.</p>
           </div>
           <div class="relative w-full sm:w-80">
-            <i data-lucide="search" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
-            <input id="update-search" type="search" placeholder="Search datesheet, result, PYQ..." class="w-full rounded-2xl border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-white/10 dark:bg-[#0B1120] dark:text-white dark:placeholder:text-slate-500" />
+            <i data-lucide="search" class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"></i>
+            <input id="update-search" type="search" placeholder="Search datesheet, result, PYQ..." class="w-full rounded-full border border-slate-300 bg-white py-3 pl-10 pr-4 text-sm text-ink placeholder:text-slate-400 focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/10" />
           </div>
         </div>
 
         <div id="filter-chips" class="mt-6 flex flex-wrap gap-2"></div>
-        <div id="updates-grid" class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
-        <div id="updates-empty" class="hidden mt-8 rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-10 text-center dark:border-white/15 dark:bg-slate-900/50">
+        <div id="updates-grid" class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+        <div id="updates-empty" class="hidden mt-8 rounded-3xl border border-dashed border-slate-300 bg-white p-10 text-center">
           <i data-lucide="search-x" class="mx-auto h-8 w-8 text-slate-400"></i>
-          <p class="mt-2.5 text-sm font-bold text-slate-700 dark:text-slate-200">Koi matching topic nahi mila</p>
-          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">Doosra keyword try karein ya "All" select karein.</p>
+          <p class="mt-2.5 text-sm font-bold text-slate-800">Koi matching topic nahi mila</p>
+          <p class="mt-1 text-xs text-slate-500">Doosra keyword try karein ya "All" select karein.</p>
         </div>
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section id="faq" class="px-4 py-14 sm:px-6 sm:py-20">
+    <!-- Clean FAQ Section -->
+    <section id="faq" class="bg-white px-4 py-16 sm:px-6 sm:py-20">
       <div class="mx-auto max-w-3xl">
         <div class="text-center">
-          <span class="text-xs font-bold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">Help &amp; Privacy</span>
-          <h2 class="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-3xl">Aksar Pooche Jane Wale Sawaal</h2>
-          <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Channel join karne aur privacy se judi zaroori jaankari.</p>
+          <span class="text-xs font-bold uppercase tracking-widest text-slate-400">Help &amp; Privacy</span>
+          <h2 class="mt-1.5 font-display text-3xl font-extrabold tracking-[-0.025em] text-ink">Aksar Pooche Jane Wale Sawaal</h2>
+          <p class="mt-2 text-sm text-slate-600">Channel join karne aur privacy se judi zaroori jaankari.</p>
         </div>
-        <div id="faq-list" class="mt-8 space-y-3"></div>
+        <div id="faq-list" class="mt-9 space-y-3"></div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-200/80 bg-white/70 px-4 py-7 dark:border-white/10 dark:bg-[#050811] sm:px-6">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-center text-xs text-slate-500 dark:text-slate-400 sm:flex-row sm:text-left">
+  <!-- Minimal Clean Footer -->
+  <footer class="border-t border-slate-200/80 bg-paper px-4 py-8 sm:px-6">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-center text-xs text-slate-500 sm:flex-row sm:text-left">
       <div>
-        <strong id="footer-brand-name" class="text-slate-800 dark:text-slate-200">The Open Campus</strong> &mdash; Independent student alert channel. Not officially affiliated with University of Delhi or SOL.
+        <strong id="footer-brand-name" class="text-ink">The Open Campus</strong> &mdash; Independent student community (5k+ members). Not officially affiliated with University of Delhi or SOL.
       </div>
-      <div class="flex items-center gap-5 font-medium">
-        <a href="#top" class="hover:text-slate-900 dark:hover:text-white transition">Back to top</a>
-        <a id="footer-wa-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-600 dark:text-emerald-400 hover:underline">Join WhatsApp</a>
+      <div class="flex items-center gap-5 font-semibold">
+        <a href="#top" class="hover:text-ink transition">Back to top</a>
+        <a id="footer-wa-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="text-wa-600 hover:text-wa-700 transition">Join WhatsApp</a>
       </div>
     </div>
   </footer>
 
   <!-- Mobile Sticky Bottom Join Bar -->
-  <div class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/80 bg-white/90 px-4 py-2.5 backdrop-blur-xl dark:border-white/10 dark:bg-[#0B1120]/90 sm:hidden">
-    <a id="mobile-wa-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center gap-2 rounded-xl bg-wa-500 py-3 text-sm font-extrabold text-slate-950 shadow-glow">
-      <i data-lucide="message-circle" class="h-4 w-4"></i>
+  <div class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/80 bg-white/95 px-4 py-2.5 backdrop-blur-xl sm:hidden">
+    <a id="mobile-wa-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-bold text-white shadow-sm">
+      <i data-lucide="message-circle" class="h-4 w-4 text-wa-500"></i>
       Follow on WhatsApp (Free)
     </a>
   </div>
 
   <!-- Toast Notification -->
   <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 z-50 -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-200 sm:bottom-6">
-    <div class="flex items-center gap-2 rounded-2xl border border-white/10 bg-slate-900 px-4 py-2.5 text-sm font-medium text-white shadow-xl">
+    <div class="flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-xs font-semibold text-white shadow-xl sm:text-sm">
       <i data-lucide="check-circle-2" class="h-4 w-4 text-wa-500"></i>
       <span id="toast-msg">Copied!</span>
     </div>
@@ -562,48 +571,60 @@
         category: 'Admission',
         title: 'DU & SOL UG/PG Admission Guide',
         summary: 'Registration portal steps, required documents checklist, fee receipt download aur subject selection help.',
+        url: '',
+        linkText: 'Get alerts on WhatsApp',
         icon: 'user-plus',
-        accent: 'text-sky-500 bg-sky-500/10'
+        accent: 'text-sky-700 bg-sky-100'
       },
       {
         id: 'u2',
         category: 'Datesheet',
         title: 'Semester Exam Datesheet Updates',
         summary: 'BA Programme, BCom, BA Hons, BCom Hons aur PG courses ki tentative aur final datesheets ke direct alerts.',
+        url: '',
+        linkText: 'Get alerts on WhatsApp',
         icon: 'calendar-days',
-        accent: 'text-emerald-500 bg-emerald-500/10'
+        accent: 'text-amber-800 bg-amber-100'
       },
       {
         id: 'u3',
         category: 'Admit Card',
         title: 'Hall Ticket / Admit Card Release',
         summary: 'Exam se pehle admit card release hote hi notification, barcode/roll number login steps aur center details.',
+        url: '',
+        linkText: 'Get alerts on WhatsApp',
         icon: 'id-card',
-        accent: 'text-indigo-500 bg-indigo-500/10'
+        accent: 'text-indigo-700 bg-indigo-100'
       },
       {
         id: 'u4',
         category: 'Result',
         title: 'DU SOL Result & Marksheet Info',
         summary: 'Semester results, statement of marks download, ER/absent queries aur revaluation deadline reminders.',
+        url: '',
+        linkText: 'Get alerts on WhatsApp',
         icon: 'award',
-        accent: 'text-amber-500 bg-amber-500/10'
+        accent: 'text-emerald-800 bg-emerald-100'
       },
       {
         id: 'u5',
         category: 'Assignment',
         title: 'Internal Assessment (IA) & LMS Portal',
         summary: 'IA submission windows, login error fixes, MCQ schedule alerts aur important passing criteria reminders.',
+        url: '',
+        linkText: 'Get alerts on WhatsApp',
         icon: 'clipboard-check',
-        accent: 'text-rose-500 bg-rose-500/10'
+        accent: 'text-rose-700 bg-rose-100'
       },
       {
         id: 'u6',
         category: 'Study Material',
         title: 'PYQs, Syllabus PDFs & PCP Classes',
         summary: 'NEP latest syllabus, previous year question papers, study material links aur PCP class announcements.',
+        url: '',
+        linkText: 'Get alerts on WhatsApp',
         icon: 'book-marked',
-        accent: 'text-violet-500 bg-violet-500/10'
+        accent: 'text-violet-700 bg-violet-100'
       }
     ];
 
@@ -641,15 +662,14 @@
       }, 2400);
     }
 
-
     function renderFilterChips() {
       const container = document.getElementById('filter-chips');
       container.innerHTML = categories.map(cat => {
         const active = cat === state.activeCategory;
-        return `<button type="button" data-cat="${cat}" class="rounded-full px-4 py-2 text-xs font-semibold transition ${
+        return `<button type="button" data-cat="${cat}" class="rounded-full px-4 py-2 text-xs font-bold transition ${
           active
-            ? 'bg-wa-500 text-slate-950 shadow-sm shadow-emerald-500/25'
-            : 'border border-slate-200 bg-white text-slate-700 hover:border-emerald-400/50 dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:bg-white/10'
+            ? 'bg-ink text-white shadow-sm'
+            : 'border border-slate-200 bg-white text-slate-700 hover:border-slate-400'
         }">${cat}</button>`;
       }).join('');
     }
@@ -676,20 +696,20 @@
 
       empty.classList.add('hidden');
       grid.innerHTML = filtered.map(item => `
-        <article class="bento-card group flex flex-col justify-between rounded-3xl border border-slate-200 bg-white p-5 shadow-sm hover:-translate-y-0.5 hover:border-emerald-500/40 dark:border-white/10 dark:bg-[#0B1120]/85 transition-all">
+        <article class="group flex flex-col justify-between rounded-3xl border border-slate-200/90 bg-white p-6 transition hover:-translate-y-0.5 hover:border-slate-400">
           <div>
             <div class="flex items-center justify-between gap-2">
-              <div class="flex h-10 w-10 items-center justify-center rounded-xl ${item.accent}">
+              <div class="flex h-10 w-10 items-center justify-center rounded-2xl ${item.accent}">
                 <i data-lucide="${item.icon}" class="h-5 w-5"></i>
               </div>
-              <span class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-semibold text-slate-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-300">${item.category}</span>
+              <span class="rounded-full bg-slate-100 px-3 py-1 text-[11px] font-semibold text-slate-600">${item.category}</span>
             </div>
-            <h3 class="mt-4 font-display text-base font-bold text-slate-900 dark:text-white">${item.title}</h3>
-            <p class="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${item.summary}</p>
+            <h3 class="mt-4 font-display text-base font-extrabold tracking-tight text-ink">${item.title}</h3>
+            <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">${item.summary}</p>
           </div>
-          <a href="${item.url || state.waUrl}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-emerald-400 group-hover:gap-2 transition-all">
+          <a href="${item.url || state.waUrl}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-1.5 text-xs font-bold text-ink group-hover:text-wa-600 transition">
             ${item.linkText || 'Get alerts on WhatsApp'}
-            <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            <i data-lucide="arrow-up-right" class="h-3.5 w-3.5"></i>
           </a>
         </article>
       `).join('');
@@ -700,13 +720,13 @@
     function renderFaqs() {
       const list = document.getElementById('faq-list');
       list.innerHTML = faqs.map((item, idx) => `
-        <div class="faq-item ${idx === 0 ? 'open' : ''} rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-[#0B1120]/80">
+        <div class="faq-item ${idx === 0 ? 'open' : ''} rounded-2xl border border-slate-200/90 bg-paper/70 transition hover:border-slate-300">
           <button type="button" class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left" data-faq-idx="${idx}">
-            <span class="font-display text-sm font-bold text-slate-900 dark:text-white sm:text-base">${item.q}</span>
+            <span class="font-display text-sm font-bold text-ink sm:text-[15px]">${item.q}</span>
             <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-slate-400"></i>
           </button>
           <div class="faq-content px-5">
-            <p class="pb-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${item.a}</p>
+            <p class="pb-4 text-sm text-slate-600 leading-relaxed">${item.a}</p>
           </div>
         </div>
       `).join('');
@@ -715,9 +735,7 @@
     function copyText(text, successMsg) {
       const msg = successMsg || 'Channel link copied!';
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          showToast(msg);
-        }).catch(() => fallbackCopy(text, msg));
+        navigator.clipboard.writeText(text).then(() => showToast(msg)).catch(() => fallbackCopy(text, msg));
       } else {
         fallbackCopy(text, msg);
       }
@@ -742,7 +760,7 @@
     function shareChannel() {
       const shareData = {
         title: state.brandName,
-        text: 'DU & SOL ke latest updates, datesheets, admit cards, results aur notes PDFs ke liye follow karein:',
+        text: 'DU Regular, SOL (CDOE) aur NCWEB ke latest updates, datesheets, admit cards, results aur notes PDFs ke liye follow karein:',
         url: state.waUrl
       };
       if (navigator.share) {
@@ -752,13 +770,11 @@
       }
     }
 
-
     function init() {
       renderFilterChips();
       renderUpdates();
       renderFaqs();
       if (window.lucide) lucide.createIcons();
-
 
       document.getElementById('filter-chips').addEventListener('click', e => {
         const btn = e.target.closest('button[data-cat]');
@@ -784,8 +800,6 @@
       });
 
       document.getElementById('share-btn').addEventListener('click', shareChannel);
-
-
     }
 
     document.addEventListener('DOMContentLoaded', init);
