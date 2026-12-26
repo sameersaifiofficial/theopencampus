@@ -192,16 +192,13 @@
       position: relative;
       overflow: hidden;
       border-radius: 1.75rem;
-      backdrop-filter: blur(22px) saturate(140%);
-      -webkit-backdrop-filter: blur(22px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
+      contain: layout paint;
+      border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow:
-        0 18px 36px -22px var(--glass-shadow, rgba(17, 19, 24, 0.22)),
-        0 4px 14px -4px rgba(17, 19, 24, 0.06),
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
-        inset 0 -1.5px 2px rgba(255, 255, 255, 0.42),
-        inset 0 0 28px rgba(255, 255, 255, 0.32);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        0 12px 24px -18px var(--glass-shadow, rgba(17, 19, 24, 0.22)),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.94),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+      transition: transform 0.2s ease;
     }
     .crystal-card::before {
       content: '';
@@ -229,13 +226,7 @@
       z-index: 1;
     }
     .crystal-card:hover {
-      transform: translateY(-3px);
-      box-shadow:
-        0 26px 46px -22px var(--glass-shadow, rgba(17, 19, 24, 0.28)),
-        0 8px 20px -6px rgba(17, 19, 24, 0.08),
-        inset 0 2px 1px rgba(255, 255, 255, 0.98),
-        inset 0 -1.5px 2px rgba(255, 255, 255, 0.52),
-        inset 0 0 34px rgba(255, 255, 255, 0.42);
+      transform: translateY(-2px);
     }
     .crystal-amber {
       background: linear-gradient(145deg, rgba(255, 224, 158, 0.78) 0%, rgba(255, 208, 122, 0.68) 55%, rgba(255, 194, 92, 0.76) 100%);
@@ -264,11 +255,9 @@
       align-items: center;
       justify-content: center;
       border-radius: 0.9rem;
-      background: rgba(255, 255, 255, 0.86);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.96);
-      box-shadow: 0 8px 18px -8px rgba(17, 19, 24, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #FFFFFF;
+      box-shadow: 0 4px 10px -4px rgba(17, 19, 24, 0.14);
       color: #111318;
     }
   </style>
@@ -333,7 +322,7 @@
             </div>
 
             <!-- Big Hero Heading -->
-            <h1 class="mt-5 font-display text-3xl font-extrabold tracking-[-0.03em] text-ink sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
+            <h1 class="mt-5 font-display text-[1.6rem] font-extrabold leading-[1.18] tracking-[-0.028em] text-ink sm:text-3xl sm:leading-[1.15] lg:text-[2.45rem] lg:leading-[1.14]">
               <span id="hero-brand-name">The Open Campus - DU SOL &amp; Delhi University</span>
             </h1>
 
@@ -381,9 +370,16 @@
 
                   <!-- Clean Channel Header (no logo, no subtitle) -->
                   <div class="flex items-center justify-between gap-2 border-b border-slate-200/80 bg-white px-4 py-3">
-                    <div class="flex items-center gap-1 min-w-0">
-                      <span id="card-brand-name" class="truncate font-display text-[13px] font-extrabold text-ink">The Open Campus</span>
-                      <i data-lucide="badge-check" class="h-3.5 w-3.5 shrink-0 text-wa-600"></i>
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-wa-500 text-white shadow-sm" aria-hidden="true">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                        </svg>
+                      </span>
+                      <div class="flex items-center gap-1 min-w-0">
+                        <span id="card-brand-name" class="truncate font-display text-[13px] font-extrabold text-ink">The Open Campus</span>
+                        <i data-lucide="badge-check" class="h-3.5 w-3.5 shrink-0 text-wa-600"></i>
+                      </div>
                     </div>
                     <a id="mockup-follow-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="shrink-0 rounded-full bg-wa-600 px-3 py-1 text-[10px] font-bold text-white hover:bg-wa-700 transition">
                       Follow
@@ -557,7 +553,7 @@
           <!-- Warm Amber Crystal Glass Card -->
           <div class="md:col-span-7 crystal-card crystal-amber p-7 text-ink">
             <div class="flex items-center justify-between gap-3">
-              <span class="rounded-full bg-white/55 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink/80 backdrop-blur-sm border border-white/70">01 &rarr; Priority Alerts</span>
+              <span class="rounded-full bg-white/55 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink/80 border border-white/80">01 &rarr; Priority Alerts</span>
               <span class="crystal-icon-chip">
                 <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
               </span>
@@ -569,7 +565,7 @@
           <!-- Soft Sky Crystal Glass Card -->
           <div class="md:col-span-5 crystal-card crystal-sky p-7 text-ink">
             <div class="flex items-center justify-between gap-3">
-              <span class="rounded-full bg-white/55 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink/80 backdrop-blur-sm border border-white/70">02 &rarr; Admissions</span>
+              <span class="rounded-full bg-white/55 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink/80 border border-white/80">02 &rarr; Admissions</span>
               <span class="crystal-icon-chip">
                 <i data-lucide="user-plus" class="h-4 w-4"></i>
               </span>
@@ -581,7 +577,7 @@
           <!-- Soft Mint Crystal Glass Card -->
           <div class="md:col-span-4 crystal-card crystal-mint p-7 text-ink">
             <div class="flex items-center justify-between gap-3">
-              <span class="rounded-full bg-white/55 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink/80 backdrop-blur-sm border border-white/70">03 &rarr; Results</span>
+              <span class="rounded-full bg-white/55 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink/80 border border-white/80">03 &rarr; Results</span>
               <span class="crystal-icon-chip">
                 <i data-lucide="award" class="h-4 w-4"></i>
               </span>
@@ -593,7 +589,7 @@
           <!-- Soft Lavender Crystal Glass Card -->
           <div class="md:col-span-4 crystal-card crystal-lavender p-7 text-ink">
             <div class="flex items-center justify-between gap-3">
-              <span class="rounded-full bg-white/55 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink/80 backdrop-blur-sm border border-white/70">04 &rarr; Assessments</span>
+              <span class="rounded-full bg-white/55 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink/80 border border-white/80">04 &rarr; Assessments</span>
               <span class="crystal-icon-chip">
                 <i data-lucide="clipboard-check" class="h-4 w-4"></i>
               </span>
@@ -605,7 +601,7 @@
           <!-- Soft Neutral Crystal Glass Card -->
           <div class="md:col-span-4 crystal-card crystal-neutral p-7 text-ink">
             <div class="flex items-center justify-between gap-3">
-              <span class="rounded-full bg-white/70 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-600 backdrop-blur-sm border border-white/90">05 &rarr; Resources</span>
+              <span class="rounded-full bg-white/70 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-600 border border-white/95">05 &rarr; Resources</span>
               <span class="crystal-icon-chip">
                 <i data-lucide="book-marked" class="h-4 w-4"></i>
               </span>
@@ -847,13 +843,13 @@
     function renderFaqs() {
       const list = document.getElementById('faq-list');
       list.innerHTML = faqs.map((item, idx) => `
-        <div class="faq-item ${idx === 0 ? 'open' : ''} rounded-2xl border border-slate-200/90 bg-paper/70 transition hover:border-slate-300">
+        <div class="faq-item ${idx === 0 ? 'open' : ''} rounded-2xl border border-white/10 bg-ink transition hover:border-white/25">
           <button type="button" class="faq-toggle flex w-full items-center justify-between gap-4 px-5 py-4 text-left" data-faq-idx="${idx}">
-            <span class="font-display text-sm font-bold text-ink sm:text-[15px]">${item.q}</span>
+            <span class="font-display text-sm font-bold text-white sm:text-[15px]">${item.q}</span>
             <i data-lucide="chevron-down" class="faq-chevron h-5 w-5 shrink-0 text-slate-400"></i>
           </button>
           <div class="faq-content px-5">
-            <p class="pb-4 text-sm text-slate-600 leading-relaxed">${item.a}</p>
+            <p class="pb-4 text-sm text-slate-300 leading-relaxed">${item.a}</p>
           </div>
         </div>
       `).join('');
