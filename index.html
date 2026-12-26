@@ -186,6 +186,91 @@
     @media (prefers-reduced-motion: reduce) {
       .marquee-track { animation: none; }
     }
+
+    /* Apple-style Liquid Glass / Crystal cards preserving exact original pastel hues */
+    .crystal-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.75rem;
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 18px 36px -22px var(--glass-shadow, rgba(17, 19, 24, 0.22)),
+        0 4px 14px -4px rgba(17, 19, 24, 0.06),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.92),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.42),
+        inset 0 0 28px rgba(255, 255, 255, 0.32);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+    .crystal-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(85% 65% at 14% 0%, rgba(255, 255, 255, 0.68) 0%, rgba(255, 255, 255, 0.14) 48%, transparent 72%),
+        linear-gradient(125deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.06) 36%, transparent 56%, rgba(255, 255, 255, 0.22) 100%);
+      z-index: 0;
+    }
+    .crystal-card::after {
+      content: '';
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 10px;
+      height: 1px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.78), transparent);
+      z-index: 0;
+    }
+    .crystal-card > * {
+      position: relative;
+      z-index: 1;
+    }
+    .crystal-card:hover {
+      transform: translateY(-3px);
+      box-shadow:
+        0 26px 46px -22px var(--glass-shadow, rgba(17, 19, 24, 0.28)),
+        0 8px 20px -6px rgba(17, 19, 24, 0.08),
+        inset 0 2px 1px rgba(255, 255, 255, 0.98),
+        inset 0 -1.5px 2px rgba(255, 255, 255, 0.52),
+        inset 0 0 34px rgba(255, 255, 255, 0.42);
+    }
+    .crystal-amber {
+      background: linear-gradient(145deg, rgba(255, 224, 158, 0.78) 0%, rgba(255, 208, 122, 0.68) 55%, rgba(255, 194, 92, 0.76) 100%);
+      --glass-shadow: rgba(217, 119, 6, 0.34);
+    }
+    .crystal-sky {
+      background: linear-gradient(145deg, rgba(210, 238, 255, 0.80) 0%, rgba(184, 227, 255, 0.70) 55%, rgba(154, 214, 255, 0.76) 100%);
+      --glass-shadow: rgba(2, 132, 199, 0.28);
+    }
+    .crystal-mint {
+      background: linear-gradient(145deg, rgba(218, 248, 228, 0.82) 0%, rgba(200, 242, 214, 0.72) 55%, rgba(174, 232, 194, 0.76) 100%);
+      --glass-shadow: rgba(22, 163, 74, 0.26);
+    }
+    .crystal-lavender {
+      background: linear-gradient(145deg, rgba(237, 229, 255, 0.82) 0%, rgba(226, 212, 255, 0.72) 55%, rgba(210, 191, 255, 0.78) 100%);
+      --glass-shadow: rgba(124, 58, 237, 0.26);
+    }
+    .crystal-neutral {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86) 0%, rgba(242, 243, 245, 0.74) 58%, rgba(230, 233, 239, 0.78) 100%);
+      --glass-shadow: rgba(71, 85, 105, 0.24);
+    }
+    .crystal-icon-chip {
+      display: inline-flex;
+      height: 2.5rem;
+      width: 2.5rem;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0.9rem;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 18px -8px rgba(17, 19, 24, 0.18), inset 0 1px 0 rgba(255, 255, 255, 1);
+      color: #111318;
+    }
   </style>
 </head>
 <body class="antialiased pb-20 sm:pb-0 selection:bg-emerald-100 selection:text-emerald-950">
@@ -203,7 +288,6 @@
           <a href="#categories" class="rounded-full px-3 py-1.5 hover:bg-white/60 hover:text-ink transition">Highlights</a>
           <a href="#updates" class="rounded-full px-3 py-1.5 hover:bg-white/60 hover:text-ink transition">Updates</a>
           <a href="#faq" class="rounded-full px-3 py-1.5 hover:bg-white/60 hover:text-ink transition">FAQ</a>
-          <a href="#socials" class="rounded-full px-3 py-1.5 hover:bg-white/60 hover:text-ink transition">Socials</a>
         </nav>
 
         <a id="nav-wa-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 transition sm:px-5 sm:text-[13px]">
@@ -223,7 +307,6 @@
       <a href="#categories" class="mobile-nav-link block rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100 transition">Highlights</a>
       <a href="#updates" class="mobile-nav-link block rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100 transition">Updates Explorer</a>
       <a href="#faq" class="mobile-nav-link block rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100 transition">FAQ</a>
-      <a href="#socials" class="mobile-nav-link block rounded-xl px-4 py-2.5 text-sm font-semibold text-slate-800 hover:bg-slate-100 transition">Social Handles</a>
     </div>
   </header>
 
@@ -231,10 +314,10 @@
     <!-- Hero Section (Extends cleanly behind header from y=0) -->
     <section class="hero-wash border-b border-slate-200/70 px-4 pt-24 pb-14 sm:px-6 sm:pt-28 sm:pb-20">
       <div class="mx-auto max-w-6xl">
-        <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div class="grid gap-10 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-7 lg:items-center">
 
           <!-- Left Editorial Column -->
-          <div class="min-w-0 lg:col-span-7">
+          <div class="order-1 min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end">
             <!-- Community Badge -->
             <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
               <span class="h-2 w-2 rounded-full bg-wa-500"></span>
@@ -271,46 +354,10 @@
               </button>
             </div>
 
-            <!-- Official Social Handles (Mobile: ALSO ON top, then 2x2 grid; Desktop: inline row) -->
-            <div id="socials" class="mt-7 flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-2">
-              <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 sm:mr-1 shrink-0">Also on</span>
-
-              <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center">
-                <a id="social-instagram" href="https://instagram.com/theopencampus.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:border-pink-300 hover:bg-pink-50/70 transition sm:py-1.5">
-                  <svg class="h-3.5 w-3.5 shrink-0 text-pink-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-                  </svg>
-                  <span id="social-instagram-handle">Instagram</span>
-                </a>
-
-                <a id="social-youtube" href="https://youtube.com/@theopencampus" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:border-red-300 hover:bg-red-50/70 transition sm:py-1.5">
-                  <svg class="h-3.5 w-3.5 shrink-0 text-red-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-                  </svg>
-                  <span id="social-youtube-handle">YouTube</span>
-                </a>
-
-                <a id="social-telegram" href="https://t.me/theopencampus" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:border-sky-300 hover:bg-sky-50/70 transition sm:py-1.5">
-                  <svg class="h-3.5 w-3.5 shrink-0 text-sky-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
-                  </svg>
-                  <span id="social-telegram-handle">Telegram</span>
-                </a>
-
-                <a id="social-linkedin" href="https://linkedin.com/company/theopencampus" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:border-blue-300 hover:bg-blue-50/70 transition sm:py-1.5">
-                  <svg class="h-3.5 w-3.5 shrink-0 text-blue-700" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                  </svg>
-                  <span id="social-linkedin-handle">LinkedIn</span>
-                </a>
-              </div>
-            </div>
           </div>
 
           <!-- Right Column: Crisp Minimalist iPhone Mockup (NO GLOW) -->
-          <div class="min-w-0 lg:col-span-5">
+          <div class="order-2 min-w-0 lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center">
             <div class="mx-auto w-full max-w-[330px]">
               <div class="phone-frame">
                 <div class="phone-screen">
@@ -401,35 +448,72 @@
             </div>
           </div>
 
+          <!-- Social Handles (Mobile: after Phone UI with centered heading; Desktop: left column below CTAs) -->
+          <div id="socials" class="order-3 flex flex-col items-center gap-3 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:flex-row lg:items-center lg:self-start lg:gap-2.5">
+            <span class="text-center text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500 lg:text-left lg:mr-1 shrink-0">Follow us on</span>
+
+            <div class="grid w-full max-w-md grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:max-w-none sm:flex-wrap sm:items-center sm:justify-center lg:justify-start">
+              <a id="social-instagram" href="https://instagram.com/theopencampus.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:border-pink-300 hover:bg-pink-50/70 transition sm:py-1.5">
+                <svg class="h-3.5 w-3.5 shrink-0 text-pink-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                <span id="social-instagram-handle">Instagram</span>
+              </a>
+
+              <a id="social-youtube" href="https://youtube.com/@theopencampus" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:border-red-300 hover:bg-red-50/70 transition sm:py-1.5">
+                <svg class="h-3.5 w-3.5 shrink-0 text-red-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                </svg>
+                <span id="social-youtube-handle">YouTube</span>
+              </a>
+
+              <a id="social-telegram" href="https://t.me/theopencampus" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:border-sky-300 hover:bg-sky-50/70 transition sm:py-1.5">
+                <svg class="h-3.5 w-3.5 shrink-0 text-sky-600" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                <span id="social-telegram-handle">Telegram</span>
+              </a>
+
+              <a id="social-linkedin" href="https://linkedin.com/company/theopencampus" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-800 hover:border-blue-300 hover:bg-blue-50/70 transition sm:py-1.5">
+                <svg class="h-3.5 w-3.5 shrink-0 text-blue-700" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+                <span id="social-linkedin-handle">LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>
 
-    <!-- Editorial Stats Strip (5k+ Members Highlight) -->
-    <section class="border-b border-slate-200/70 bg-white px-4 py-10 sm:px-6 sm:py-12">
-      <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 sm:grid-cols-4">
-        <div>
+    <!-- Editorial Stats Strip (No boxes, soft tinted blend with hero palette, centered) -->
+    <section class="bg-[#FBF9F5] px-4 py-11 sm:px-6 sm:py-14">
+      <div class="mx-auto grid max-w-6xl grid-cols-2 gap-y-8 gap-x-6 sm:grid-cols-4 sm:gap-x-4 sm:divide-x sm:divide-slate-900/10">
+        <div class="px-2 text-center">
           <div class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">5k<span class="text-wa-600">+</span></div>
-          <div class="mt-1 text-xs font-medium text-slate-500 sm:text-sm">Active student members</div>
+          <div class="mt-1.5 text-xs font-medium text-slate-600 sm:text-sm">Active student members</div>
         </div>
-        <div>
-          <div class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">3<span class="text-amber-500">.</span></div>
-          <div class="mt-1 text-xs font-medium text-slate-500 sm:text-sm">DU Regular, SOL &amp; NCWEB</div>
+        <div class="px-2 text-center">
+          <div class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">UG<span class="text-amber-500">/</span>PG</div>
+          <div class="mt-1.5 text-xs font-medium text-slate-600 sm:text-sm">DU Regular, SOL &amp; NCWEB</div>
         </div>
-        <div>
+        <div class="px-2 text-center">
           <div class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">100<span class="text-sky-600">%</span></div>
-          <div class="mt-1 text-xs font-medium text-slate-500 sm:text-sm">Free &amp; number-private</div>
+          <div class="mt-1.5 text-xs font-medium text-slate-600 sm:text-sm">Safe &amp; private</div>
         </div>
-        <div>
-          <div class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">Daily</div>
-          <div class="mt-1 text-xs font-medium text-slate-500 sm:text-sm">Exam, notice &amp; PDF alerts</div>
+        <div class="px-2 text-center">
+          <div class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">All<span class="text-violet-600">-</span>in<span class="text-violet-600">-</span>One</div>
+          <div class="mt-1.5 text-xs font-medium text-slate-600 sm:text-sm">DU updates, notices &amp; notes</div>
         </div>
       </div>
     </section>
 
-    <!-- Clean Topics Marquee -->
-    <div class="marquee-wrap relative w-full max-w-full overflow-x-clip border-b border-slate-200/70 bg-paper py-3.5">
-      <div class="marquee-track items-center gap-8 text-[11px] font-bold uppercase tracking-[0.14em] text-slate-500">
+    <!-- Clean Topics Marquee (Solid Black Contrast Strip) -->
+    <div class="marquee-wrap relative w-full max-w-full overflow-x-clip bg-ink py-3.5">
+      <div class="marquee-track items-center gap-8 text-[11px] font-bold uppercase tracking-[0.14em] text-white/90">
         <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-wa-600"></span> DU &amp; SOL Admissions</span>
         <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-amber-500"></span> Exam Datesheets</span>
         <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-sky-500"></span> Admit Cards</span>
@@ -461,54 +545,64 @@
           <p class="max-w-sm text-sm text-slate-600 leading-relaxed">DU Regular, SOL (CDOE) aur NCWEB students ke liye exam aur college updates bina spam ke.</p>
         </div>
 
-        <div class="mt-9 grid gap-3.5 md:grid-cols-12">
-          <!-- Warm Amber Featured Card -->
-          <div class="md:col-span-7 rounded-3xl bg-[#FFD07A] p-7 text-ink transition hover:-translate-y-0.5">
-            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/70">
-              <span>01 &rarr; Priority Alerts</span>
-              <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+        <div class="mt-9 grid gap-4 md:grid-cols-12">
+          <!-- Warm Amber Crystal Glass Card -->
+          <div class="md:col-span-7 crystal-card crystal-amber p-7 text-ink">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-full bg-white/55 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink/80 backdrop-blur-sm border border-white/70">01 &rarr; Priority Alerts</span>
+              <span class="crystal-icon-chip">
+                <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+              </span>
             </div>
-            <h3 class="mt-8 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Datesheets, Admit Cards &amp; Exam Forms</h3>
+            <h3 class="mt-7 font-display text-2xl font-extrabold tracking-tight sm:text-3xl">Datesheets, Admit Cards &amp; Exam Forms</h3>
             <p class="mt-2.5 max-w-lg text-sm text-ink/80 leading-relaxed">Semester exam registration dates, tentative &amp; final datesheets, hall ticket release notifications aur center updates — sabse pehle WhatsApp par.</p>
           </div>
 
-          <!-- Soft Sky Card -->
-          <div class="md:col-span-5 rounded-3xl bg-[#B8E3FF] p-7 text-ink transition hover:-translate-y-0.5">
-            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/70">
-              <span>02 &rarr; Admissions</span>
-              <i data-lucide="user-plus" class="h-4 w-4"></i>
+          <!-- Soft Sky Crystal Glass Card -->
+          <div class="md:col-span-5 crystal-card crystal-sky p-7 text-ink">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-full bg-white/55 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink/80 backdrop-blur-sm border border-white/70">02 &rarr; Admissions</span>
+              <span class="crystal-icon-chip">
+                <i data-lucide="user-plus" class="h-4 w-4"></i>
+              </span>
             </div>
-            <h3 class="mt-8 font-display text-2xl font-extrabold tracking-tight">Admissions &amp; Fees</h3>
+            <h3 class="mt-7 font-display text-2xl font-extrabold tracking-tight">Admissions &amp; Fees</h3>
             <p class="mt-2.5 text-sm text-ink/80 leading-relaxed">UG/PG registration windows, eligibility rules, fee payment deadlines aur subject selection guide.</p>
           </div>
 
-          <!-- Soft Mint Card -->
-          <div class="md:col-span-4 rounded-3xl bg-[#C8F2D6] p-7 text-ink transition hover:-translate-y-0.5">
-            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/70">
-              <span>03 &rarr; Results</span>
-              <i data-lucide="award" class="h-4 w-4"></i>
+          <!-- Soft Mint Crystal Glass Card -->
+          <div class="md:col-span-4 crystal-card crystal-mint p-7 text-ink">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-full bg-white/55 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink/80 backdrop-blur-sm border border-white/70">03 &rarr; Results</span>
+              <span class="crystal-icon-chip">
+                <i data-lucide="award" class="h-4 w-4"></i>
+              </span>
             </div>
-            <h3 class="mt-7 font-display text-xl font-extrabold tracking-tight">Results &amp; ER Notice</h3>
+            <h3 class="mt-6 font-display text-xl font-extrabold tracking-tight">Results &amp; ER Notice</h3>
             <p class="mt-2 text-sm text-ink/80 leading-relaxed">BA, BCom, BSc, MA, MCom results, marksheet download aur revaluation updates.</p>
           </div>
 
-          <!-- Soft Lavender Card -->
-          <div class="md:col-span-4 rounded-3xl bg-[#E2D4FF] p-7 text-ink transition hover:-translate-y-0.5">
-            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-ink/70">
-              <span>04 &rarr; Assessments</span>
-              <i data-lucide="clipboard-check" class="h-4 w-4"></i>
+          <!-- Soft Lavender Crystal Glass Card -->
+          <div class="md:col-span-4 crystal-card crystal-lavender p-7 text-ink">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-full bg-white/55 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-ink/80 backdrop-blur-sm border border-white/70">04 &rarr; Assessments</span>
+              <span class="crystal-icon-chip">
+                <i data-lucide="clipboard-check" class="h-4 w-4"></i>
+              </span>
             </div>
-            <h3 class="mt-7 font-display text-xl font-extrabold tracking-tight">Internal Assessment (IA)</h3>
+            <h3 class="mt-6 font-display text-xl font-extrabold tracking-tight">Internal Assessment (IA)</h3>
             <p class="mt-2 text-sm text-ink/80 leading-relaxed">LMS portal login alerts, assignment deadlines aur MCQ/viva schedules.</p>
           </div>
 
-          <!-- Soft Neutral Card -->
-          <div class="md:col-span-4 rounded-3xl bg-[#F2F3F5] p-7 text-ink transition hover:-translate-y-0.5">
-            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500">
-              <span>05 &rarr; Resources</span>
-              <i data-lucide="book-marked" class="h-4 w-4"></i>
+          <!-- Soft Neutral Crystal Glass Card -->
+          <div class="md:col-span-4 crystal-card crystal-neutral p-7 text-ink">
+            <div class="flex items-center justify-between gap-3">
+              <span class="rounded-full bg-white/70 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-slate-600 backdrop-blur-sm border border-white/90">05 &rarr; Resources</span>
+              <span class="crystal-icon-chip">
+                <i data-lucide="book-marked" class="h-4 w-4"></i>
+              </span>
             </div>
-            <h3 class="mt-7 font-display text-xl font-extrabold tracking-tight">PYQs, Notes &amp; PCP</h3>
+            <h3 class="mt-6 font-display text-xl font-extrabold tracking-tight">PYQs, Notes &amp; PCP</h3>
             <p class="mt-2 text-sm text-slate-600 leading-relaxed">NEP syllabus PDFs, previous year question papers, PCP schedules aur book updates.</p>
           </div>
         </div>
