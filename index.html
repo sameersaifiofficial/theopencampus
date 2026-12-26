@@ -273,7 +273,7 @@
     }
   </style>
 </head>
-<body class="antialiased pb-20 sm:pb-0 selection:bg-emerald-100 selection:text-emerald-950">
+<body class="antialiased selection:bg-emerald-100 selection:text-emerald-950">
 
   <!-- Smart Fixed Header (Floats over y=0 background; hides on scroll down, shows on scroll up) -->
   <header id="site-header" class="fixed inset-x-0 top-0 z-40 px-4 pt-3 sm:px-6 sm:pt-4 transition-transform duration-300 ease-out">
@@ -327,9 +327,9 @@
           <!-- Left Editorial Column -->
           <div class="order-1 min-w-0 lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end">
             <!-- Community Badge -->
-            <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
-              <span class="h-2 w-2 rounded-full bg-wa-500"></span>
-              5k+ Members Community &bull; Free WhatsApp Channel
+            <div class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm whitespace-nowrap">
+              <span class="h-2 w-2 shrink-0 rounded-full bg-wa-500"></span>
+              5k+ Members Community
             </div>
 
             <!-- Big Hero Heading -->
@@ -512,8 +512,8 @@
           <div class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">100<span class="text-sky-600">%</span></div>
           <div class="mt-1.5 text-xs font-medium text-slate-600 sm:text-sm">Safe &amp; private</div>
         </div>
-        <div class="px-2 text-center">
-          <div class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">All<span class="text-violet-600">-</span>in<span class="text-violet-600">-</span>One</div>
+        <div class="px-1 text-center sm:px-2">
+          <div class="font-display whitespace-nowrap text-[1.5rem] font-extrabold tracking-tight text-ink min-[380px]:text-[1.7rem] sm:text-3xl lg:text-4xl">All<span class="text-violet-600">-</span>in<span class="text-violet-600">-</span>One</div>
           <div class="mt-1.5 text-xs font-medium text-slate-600 sm:text-sm">DU updates, notices &amp; notes</div>
         </div>
       </div>
@@ -668,16 +668,16 @@
     </div>
   </footer>
 
-  <!-- Mobile Sticky Bottom Join Bar -->
-  <div class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/80 bg-white/95 px-4 py-2.5 backdrop-blur-xl sm:hidden">
-    <a id="mobile-wa-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-bold text-white shadow-sm">
+  <!-- Mobile End-of-Page Join Button (Not fixed) -->
+  <div class="border-t border-slate-200/80 bg-white px-4 py-4 sm:hidden">
+    <a id="mobile-wa-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-bold text-white shadow-sm hover:bg-slate-800 transition">
       <i data-lucide="message-circle" class="h-4 w-4 text-wa-500"></i>
       Follow on WhatsApp (Free)
     </a>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="pointer-events-none fixed bottom-20 left-1/2 z-50 -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-200 sm:bottom-6">
+  <div id="toast" class="pointer-events-none fixed bottom-6 left-1/2 z-50 -translate-x-1/2 translate-y-4 opacity-0 transition-all duration-200 sm:bottom-6">
     <div class="flex items-center gap-2 rounded-full bg-ink px-4 py-2.5 text-xs font-semibold text-white shadow-xl sm:text-sm">
       <i data-lucide="check-circle-2" class="h-4 w-4 text-wa-500"></i>
       <span id="toast-msg">Copied!</span>
