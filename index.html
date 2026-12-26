@@ -290,14 +290,22 @@
           <a href="#faq" class="rounded-full px-3 py-1.5 hover:bg-white/60 hover:text-ink transition">FAQ</a>
         </nav>
 
-        <a id="nav-wa-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-bold text-white hover:bg-slate-800 transition sm:px-5 sm:text-[13px]">
+        <a id="nav-wa-btn" href="https://whatsapp.com/channel/0029VaqoubR6GcGESJ4LeN2G" target="_blank" rel="noopener noreferrer" class="hidden shrink-0 items-center gap-1.5 rounded-full bg-ink px-5 py-2 text-[13px] font-bold text-white hover:bg-slate-800 transition md:inline-flex">
           <i data-lucide="message-circle" class="h-3.5 w-3.5 text-wa-500"></i>
           <span>Follow</span>
         </a>
 
         <!-- Mobile 3-line Hamburger Button -->
         <button id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-900/12 bg-white/60 text-ink hover:bg-white transition md:hidden">
-          <i id="mobile-menu-icon" data-lucide="menu" class="h-4 w-4"></i>
+          <svg id="mobile-icon-menu" class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6.5" x2="20" y2="6.5"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17.5" x2="20" y2="17.5"></line>
+          </svg>
+          <svg id="mobile-icon-close" class="hidden h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
         </button>
       </div>
     </div>
@@ -946,23 +954,30 @@
 
       const menuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
-      const menuIcon = document.getElementById('mobile-menu-icon');
+      const iconMenu = document.getElementById('mobile-icon-menu');
+      const iconClose = document.getElementById('mobile-icon-close');
       if (menuBtn && mobileMenu) {
-        const closeMenu = () => {
-          mobileMenu.classList.add('hidden');
-          menuBtn.setAttribute('aria-expanded', 'false');
-          if (menuIcon) menuIcon.setAttribute('data-lucide', 'menu');
-          if (window.lucide) lucide.createIcons();
+        const setMenuOpen = (open) => {
+          mobileMenu.classList.toggle('hidden', !open);
+          menuBtn.setAttribute('aria-expanded', String(open));
+          menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+          if (iconMenu) iconMenu.classList.toggle('hidden', open);
+          if (iconClose) iconClose.classList.toggle('hidden', !open);
         };
-        menuBtn.addEventListener('click', () => {
-          const isHidden = mobileMenu.classList.contains('hidden');
-          mobileMenu.classList.toggle('hidden', !isHidden);
-          menuBtn.setAttribute('aria-expanded', String(isHidden));
-          if (menuIcon) menuIcon.setAttribute('data-lucide', isHidden ? 'x' : 'menu');
-          if (window.lucide) lucide.createIcons();
+        menuBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          setMenuOpen(mobileMenu.classList.contains('hidden'));
         });
         document.querySelectorAll('.mobile-nav-link').forEach(link => {
-          link.addEventListener('click', closeMenu);
+          link.addEventListener('click', () => setMenuOpen(false));
+        });
+        document.addEventListener('click', (e) => {
+          if (!mobileMenu.classList.contains('hidden') && !mobileMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+            setMenuOpen(false);
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') setMenuOpen(false);
         });
       }
     }
